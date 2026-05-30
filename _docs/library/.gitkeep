@@ -1,0 +1,2 @@
+# Denne filen sørger for at uploads-mappen blir inkludert i git
+# Selve innholdet i mappen (filer lastet opp) blir ignorert via .gitignore
