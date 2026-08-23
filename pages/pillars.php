@@ -115,7 +115,7 @@ $lawScans = [
                     <div class="accordion-body">
                         <p>&laquo;Sangen om Staven&raquo; skrevet av Arthur Winje:</p>
                         <ul>
-                            <li><?= docLink('Sangen-med-logo.doc', 'Sangen om Staven (Word)') ?></li>
+                            <li><?= docLink('Sangen-med-logo.pdf', 'Sangen om Staven') ?></li>
                         </ul>
                     </div>
                 </div>
