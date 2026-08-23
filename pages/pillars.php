@@ -164,7 +164,7 @@ $lawScans = [
                 <div id="annualReports" class="accordion-collapse collapse" data-bs-parent="#reportsAccordion">
                     <div class="accordion-body">
                         <ul>
-                            <li>2023&ndash;2024: <em>Kommer&hellip;</em></li>
+                            <li>2023&ndash;2024 og 2024&ndash;2025: <em>Kommer kanskje&hellip;</em></li>
                             <li><?= docLink('Arsmelding-2022_23.pdf', '&Aring;rsmelding 2022&ndash;2023') ?></li>
                             <li><?= docLink('Arsberetning-2022.pdf', '&Aring;rsberetning 2022') ?></li>
                             <li><?= docLink('Arsberetning-2021.pdf', '&Aring;rsberetning 2021') ?></li>
@@ -183,8 +183,6 @@ $lawScans = [
                             <li><?= docLink('Arsmelding-20052006-1.pdf', '&Aring;rsmelding 2005&ndash;2006') ?></li>
                             <li><?= docLink('Arsmelding-20042005-1.pdf', '&Aring;rsmelding 2004&ndash;2005') ?></li>
                             <li><?= docLink('Arsmelding-20022003-1.pdf', '&Aring;rsmelding 2002&ndash;2003') ?></li>
-                            <li><?= docLink('Arsmelding-2001_02.docx', '&Aring;rsmelding 2001&ndash;2002 (Word)') ?></li>
-                            <li><?= docLink('Arsmelding-2000_01.pdf', '&Aring;rsmelding 2000&ndash;2001') ?></li>
                         </ul>
                     </div>
                 </div>
