@@ -34,7 +34,7 @@ require_once __DIR__ . '/../includes/header.php';
         <h4 class="section-title" style="color:#D62927; text-align:center; font-size:1.5rem;">
             De fleste opplysningene riktige!!
         </h4>
-        <iframe class="pdf-viewer" src="<?= assetUrl('documents/MedlKandAktive-20251024.pdf') ?>"
+        <iframe class="pdf-viewer" src="<?= assetUrl('documents/MedlKandAktive.pdf') ?>"
                 style="height:900px;" title="Medlemsliste"></iframe>
     </div>
 </section>

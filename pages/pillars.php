@@ -74,13 +74,13 @@ $lawScans = [
                     <div class="accordion-body">
                         <p><strong>Enkelt opptak:</strong></p>
                         <ul>
-                            <li><?= docLink('Prosedyre-ved-enkelt-opptak-20151026.pdf', 'Prosedyre ved enkelt opptak') ?></li>
-                            <li><?= docLink('Formaninger-Enkeltperson-v0.pdf', 'Formaninger &ndash; enkeltperson') ?></li>
+                            <li><?= docLink('ProsedyreEnkeltopptak.pdf', 'Prosedyre ved enkelt opptak') ?></li>
+                            <li><?= docLink('FormaningerEnkeltperson.pdf', 'Formaninger &ndash; enkeltperson') ?></li>
                         </ul>
                         <p><strong>Flere samtidige opptak:</strong></p>
                         <ul>
-                            <li><?= docLink('Prosedyre-ved-flere-samtidige-opptak-V0-20151026.pdf', 'Prosedyre ved flere samtidige opptak') ?></li>
-                            <li><?= docLink('Formaninger-Flere-personer-v0.pdf', 'Formaninger &ndash; flere personer') ?></li>
+                            <li><?= docLink('ProsedyreFleresamtidigeopptak.pdf', 'Prosedyre ved flere samtidige opptak') ?></li>
+                            <li><?= docLink('FormaningerFlerePersoner.pdf', 'Formaninger &ndash; flere personer') ?></li>
                         </ul>
                     </div>
                 </div>
@@ -183,6 +183,7 @@ $lawScans = [
                             <li><?= docLink('Arsmelding-20052006-1.pdf', '&Aring;rsmelding 2005&ndash;2006') ?></li>
                             <li><?= docLink('Arsmelding-20042005-1.pdf', '&Aring;rsmelding 2004&ndash;2005') ?></li>
                             <li><?= docLink('Arsmelding-20022003-1.pdf', '&Aring;rsmelding 2002&ndash;2003') ?></li>
+                            <li><?= docLink('Arsmelding-2000-01.pdf', '&Aring;rsmelding 2000&ndash;2001') ?></li>
                         </ul>
                     </div>
                 </div>
