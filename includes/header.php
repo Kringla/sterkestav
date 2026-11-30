@@ -79,6 +79,10 @@ if (!defined('PAGE_TITLE')) {
                     </li>
                     <?php endif; ?>
                     <li class="nav-item">
+                        <a class="nav-link <?= isActivePage('pages/change-password.php') ? 'active' : '' ?>"
+                           href="<?= baseUrl('pages/change-password.php') ?>">Bytt passord</a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="<?= baseUrl('logout.php') ?>">Logg ut</a>
                     </li>
                 <?php else: ?>

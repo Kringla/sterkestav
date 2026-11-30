@@ -1,0 +1,12 @@
+# No direct access. Every request in this folder is handled by document.php,
+# which checks the login and looks the file up in the table dokumenter. The files
+# themselves are in the shared folder, so this keeps old links working.
+# Without mod_rewrite the server answers 500, so no files are exposed.
+RewriteEngine On
+
+# %1 is the path before assets/ ("/sterkestav/" locally, "/" in production)
+RewriteCond %{REQUEST_URI} ^(.*/)assets/documents/ [NC]
+RewriteRule ^(.*)$ %1document.php?file=$1 [L]
+
+# Safety net: deny anything the rule above did not catch
+RewriteRule ^ - [F]

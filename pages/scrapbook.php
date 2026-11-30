@@ -3,6 +3,7 @@
  * Scrap Book – Memorabilia
  */
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/documents.php';
 requireLogin();
 
 define('PAGE_TITLE', 'Scrap Book');
@@ -151,7 +152,7 @@ $speeches  = loadGalleryItems('scrapbook', 'speeches');
                 </h2>
                 <div id="speech1" class="accordion-collapse collapse" data-bs-parent="#speechesAccordion">
                     <div class="accordion-body">
-                        <a href="<?= assetUrl('documents/TaleJubStaven2005_RWiik.pdf') ?>" target="_blank">
+                        <a href="<?= documentUrl('tale-jubileum-90') ?>" target="_blank">
                             &Aring;pne tale (PDF) &rarr;
                         </a>
                     </div>
@@ -165,7 +166,7 @@ $speeches  = loadGalleryItems('scrapbook', 'speeches');
                 </h2>
                 <div id="speech2" class="accordion-collapse collapse" data-bs-parent="#speechesAccordion">
                     <div class="accordion-body">
-                        <a href="<?= assetUrl('documents/Staven-2015-President-Gerhard.pdf') ?>" target="_blank">
+                        <a href="<?= documentUrl('tale-jubileum-100') ?>" target="_blank">
                             &Aring;pne tale (PDF) &rarr;
                         </a>
                     </div>
@@ -179,7 +180,7 @@ $speeches  = loadGalleryItems('scrapbook', 'speeches');
                 </h2>
                 <div id="speech3" class="accordion-collapse collapse" data-bs-parent="#speechesAccordion">
                     <div class="accordion-body">
-                        <a href="<?= assetUrl('documents/ERIK-KRUSE-aeresmedlem.pdf') ?>" target="_blank">
+                        <a href="<?= documentUrl('tale-erik-kruse') ?>" target="_blank">
                             &Aring;pne tale (PDF) &rarr;
                         </a>
                     </div>
@@ -193,10 +194,10 @@ $speeches  = loadGalleryItems('scrapbook', 'speeches');
                 </h2>
                 <div id="speech4" class="accordion-collapse collapse" data-bs-parent="#speechesAccordion">
                     <div class="accordion-body">
-                        <a href="<?= assetUrl('documents/Bysseguttens-Skifestival-oratorium.pdf') ?>" target="_blank">
+                        <a href="<?= documentUrl('oratorium-skifestival') ?>" target="_blank">
                             Skifestival-oratoriet (PDF) &rarr;
                         </a><br>
-                        <a href="<?= assetUrl('documents/Bysseguttens-Admiralforsamlings-oratorium.pdf') ?>" target="_blank">
+                        <a href="<?= documentUrl('oratorium-admiralforsamling') ?>" target="_blank">
                             Admiralforsamlings-oratoriet (PDF) &rarr;
                         </a>
                     </div>
@@ -228,7 +229,7 @@ $speeches  = loadGalleryItems('scrapbook', 'speeches');
                 Den ble, naturlig nok, skrevet av Stavens mangesl&oslash;per.
             </p>
         </div>
-        <iframe class="pdf-viewer" src="<?= assetUrl('documents/Staven-100-ar-jubileumsskrift.pdf') ?>"
+        <iframe class="pdf-viewer" src="<?= documentUrl('jubileumsskrift-100') ?>"
                 style="height:900px;" title="Jubileumsskrift 100 &aring;r"></iframe>
     </div>
 </section>

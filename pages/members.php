@@ -3,6 +3,7 @@
  * Members – Medløpere i Staven
  */
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/documents.php';
 requireLogin();
 
 $pdo = getDbConnection();
@@ -31,10 +32,17 @@ require_once __DIR__ . '/../includes/header.php';
 <!-- PDF: Member list -->
 <section class="content-section">
     <div class="container">
+        <?php if (findMemberDocument('nokkel', 'medloperliste')): ?>
+            <p class="content-text text-center">
+                <a href="<?= e(documentUrl('medloperliste')) ?>" target="_blank" rel="noopener">
+                    &Aring;pne oppdatert medl&oslash;perliste (PDF) &rarr;
+                </a>
+            </p>
+        <?php endif; ?>
         <h4 class="section-title" style="color:#D62927; text-align:center; font-size:1.5rem;">
             De fleste opplysningene riktige!!
         </h4>
-        <iframe class="pdf-viewer" src="<?= assetUrl('documents/MedlKandAktive.pdf') ?>"
+        <iframe class="pdf-viewer" src="<?= documentUrl('medloperliste-fast') ?>"
                 style="height:900px;" title="Medlemsliste"></iframe>
     </div>
 </section>

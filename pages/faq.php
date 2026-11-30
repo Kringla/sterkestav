@@ -30,6 +30,15 @@ $faqData = [
                 <div class="faq-note">Merk: Velger du <strong>Husk meg</strong> forblir du innlogget selv om du lukker nettleseren.</div>',
             ],
             [
+                'q' => 'Hvordan bytter jeg passord?',
+                'a' => '<ol>
+                    <li>Klikk <strong>Bytt passord</strong> i toppmenyen</li>
+                    <li>Skriv inn nåværende passord, og det nye passordet to ganger</li>
+                    <li>Klikk <strong>Lagre nytt passord</strong></li>
+                </ol>
+                <div class="faq-note">Merk: Det nye passordet må ha minst 8 tegn. Er kontoen din ny, må du bytte passord ved første innlogging før du kan gå videre.</div>',
+            ],
+            [
                 'q' => 'Hva er tilgjengelig for meg som innlogget medløper?',
                 'a' => '<p>Etter innlogging har du tilgang til:</p>
                 <ul>

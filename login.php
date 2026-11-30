@@ -45,9 +45,12 @@ require_once __DIR__ . '/includes/header.php';
 <section class="login-hint-section">
     <div class="container">
         <p class="login-hint">
-            Passordet består av fornavnet ditt (det første, og før ev. bindestrek) med små bokstaver,
-            direkte etterfulgt av fødselsdatoen din (i format ddmmyyyy).
+            Har du ikke valgt eget passord, består passordet av fornavnet ditt (det første, og før ev.
+            bindestrek) med små bokstaver, direkte etterfulgt av fødselsdatoen din (i format ddmmyyyy).
             Et eksempel på et gyldig passord er <span class="hint-example">elias23121967</span>.
+            Er kontoen din ny, må du velge ditt eget passord ved første innlogging.
+            Når innlogget kan du bytte passord under <strong>Bytt passord</strong> i menyen.
+            Har du glemt passordet ditt, kan du kontakte <a href="mailto:webmaster@sterkestav.no">webmaster@sterkestav.no</a>.
         </p>
     </div>
 </section>

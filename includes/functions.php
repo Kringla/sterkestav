@@ -37,15 +37,16 @@ function verifyCsrf(string $token): bool {
     return isset($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
 }
 
-// Flash messages (stored in session, shown once)
+// Flash messages (stored in session, shown once).
+// The session is shared with mgmt, which uses 'flash' with another structure.
 function setFlash(string $type, string $message): void {
-    $_SESSION['flash'][$type] = $message;
+    $_SESSION['site_flash'][$type] = $message;
 }
 
 function getFlash(string $type): ?string {
-    if (isset($_SESSION['flash'][$type])) {
-        $msg = $_SESSION['flash'][$type];
-        unset($_SESSION['flash'][$type]);
+    if (isset($_SESSION['site_flash'][$type])) {
+        $msg = $_SESSION['site_flash'][$type];
+        unset($_SESSION['site_flash'][$type]);
         return $msg;
     }
     return null;

@@ -3,6 +3,7 @@
  * Overview – Oversikter
  */
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/documents.php';
 requireLogin();
 
 define('PAGE_TITLE', 'Oversikter');
@@ -29,7 +30,7 @@ require_once __DIR__ . '/../includes/header.php';
         <!-- Pokalvinnerne -->
         <h4 class="section-title text-center">Pokalvinnerne</h4>
     </div>
-    <iframe class="pdf-viewer" src="<?= assetUrl('documents/Pokalvinnere.pdf') ?>"
+    <iframe class="pdf-viewer" src="<?= documentUrl('pokalvinnere') ?>"
             style="height:850px;" title="Pokalvinnerne"></iframe>
 </section>
 
@@ -40,7 +41,7 @@ require_once __DIR__ . '/../includes/header.php';
         <h4 class="section-title text-center">Talere</h4>
     </div>
     <div class="pdf-landscape-container">
-        <iframe class="pdf-landscape" src="<?= assetUrl('documents/Talerliste.pdf') ?>"
+        <iframe class="pdf-landscape" src="<?= documentUrl('talerliste') ?>"
                 title="Talere"></iframe>
     </div>
 </section>
@@ -51,7 +52,7 @@ require_once __DIR__ . '/../includes/header.php';
         <a href="#Topp" class="btn-back-top">&uarr; Tilbake</a>
         <h4 class="section-title text-center">Presidentskap gjennom tidene</h4>
     </div>
-    <iframe class="pdf-viewer" src="<?= assetUrl('documents/Presidentskap.pdf') ?>"
+    <iframe class="pdf-viewer" src="<?= documentUrl('presidentskap-historikk') ?>"
             style="height:850px;" title="Presidentskap gjennom tidene"></iframe>
 </section>
 
@@ -61,7 +62,7 @@ require_once __DIR__ . '/../includes/header.php';
         <a href="#Topp" class="btn-back-top">&uarr; Tilbake</a>
         <h4 class="section-title text-center">Tidligere medlemmer</h4>
     </div>
-    <iframe class="pdf-viewer" src="<?= assetUrl('documents/MedlemmerTidligere.pdf') ?>"
+    <iframe class="pdf-viewer" src="<?= documentUrl('medlopere-tidligere') ?>"
             style="height:850px;" title="Tidligere medlemmer"></iframe>
 </section>
 

@@ -39,7 +39,8 @@ staven/
 │   ├── overview.php           # Oversikter
 │   ├── scrapbook.php          # Scrap Book
 │   ├── photos-videos.php      # Foto og video
-│   └── rarities.php           # Andre rariteter
+│   ├── rarities.php           # Andre rariteter
+│   └── change-password.php    # Bytt passord (også tvungent bytte ved første innlogging)
 ├── assets/
 │   ├── css/
 │   │   └── style.css          # Egendefinert styling
@@ -52,15 +53,14 @@ staven/
 ├── _docs/                     # Utvikingsbakgrunn (gitignored)
 │   ├── develop/               # Filer brukt til beskrivelser av utvikling
 │   ├── library/               # Bibliotek, WP-assets
-│   └── Staven_Schema.sql      # Database-skjema
 └── .gitignore
 ```
 
 ## Database
 - **Lokalt navn:** `sterkestav` (som i config.php) SKAL IKKE ENDRES!!!
 - **Produksjon:** Konfigureres via `config.local.php`
-- **Skjema:** `_docs/Staven_Schema.sql` — selvstendig skjema, helt uavhengig av WordPress. Fullt transportabelt til ethvert webhotell.
-- **Passord-hashing:** Eksisterende WordPress-hashes beholdes i `users`-tabellen. Bruk phpass-kompatibelt bibliotek for verifisering. Nye tabeller bruker standard PHP `password_hash()`.
+- **Skjema:** `C:/xampp/htdocs/mgmt/_dev/SterkeStav_Schema.md` — fullt transportabelt til ethvert webhotell.
+- **Passord-hashing:** `bruker`-tabellen bruker standard PHP `password_hash()`.
 - **Migrering:** Skjemaet er opprinnelig et subset ekstrahert fra WP-databasen, men er nå en frittstående definisjon som utvides etter behov.
 
 ## Autentisering
@@ -68,6 +68,7 @@ staven/
 - PHP sessions for tilstandshåndtering
 - "Husk meg"-funksjon via persistent session cookie
 - CSRF-beskyttelse på alle skjemaer
+- **Krav om passordbytte:** `brukere.bytt_passord = 1` settes når mgmt oppretter en konto (kolonnen kommer fra `mgmt/_dev/migrations/005_bytt_passord.sql`). Alle sider som laster `includes/auth.php`, sender da brukeren til `pages/change-password.php` (`enforcePasswordChange()`). Eneste unntak er den siden og `logout.php`. mgmt sender brukeren til samme side. Nytt passord må ha minst 8 tegn og være et annet enn det gamle
 
 ## Nyhets-posting
 - Alle innloggede medlemmer kan **foreslå** poster (tittel + rik tekst + evt. bilde)
