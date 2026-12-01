@@ -70,6 +70,10 @@ function setUserSession(array $user): void {
     $_SESSION['mgmt_admsek']  = !empty($user['admsek']);
     $_SESSION['mgmt_regn']    = !empty($user['regn']);
     $_SESSION['mgmt_varer']   = !empty($user['varer']);
+    // Read-only roles open mgmt, but give no rights on this site
+    $_SESSION['mgmt_admsek_ro'] = !empty($user['admsek_ro']);
+    $_SESSION['mgmt_regn_ro']   = !empty($user['regn_ro']);
+    $_SESSION['mgmt_varer_ro']  = !empty($user['varer_ro']);
     $_SESSION['must_change_password'] = !empty($user['bytt_passord']);
 }
 
@@ -169,12 +173,16 @@ function canManagePosts(): bool {
     );
 }
 
+// Any of the seven roles in mgmt, also the read-only ones
 function hasMgmtAccess(): bool {
     return isLoggedIn() && (
         ($_SESSION['role'] ?? '') === 'admin' ||
         !empty($_SESSION['mgmt_admsek']) ||
         !empty($_SESSION['mgmt_regn']) ||
-        !empty($_SESSION['mgmt_varer'])
+        !empty($_SESSION['mgmt_varer']) ||
+        !empty($_SESSION['mgmt_admsek_ro']) ||
+        !empty($_SESSION['mgmt_regn_ro']) ||
+        !empty($_SESSION['mgmt_varer_ro'])
     );
 }
 

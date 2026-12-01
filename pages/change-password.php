@@ -2,8 +2,15 @@
 /**
  * Change password. Also the forced change at first login: users with
  * brukere.bytt_passord = 1 are sent here, from this site and from mgmt.
+ * Those sent from mgmt go back there after the change.
  */
 require_once __DIR__ . '/../includes/auth.php';
+
+// mgmt links here with ?from=mgmt. Kept in the session, so it survives the form
+// post, and also a new login when the two apps do not share the session.
+if (($_GET['from'] ?? '') === 'mgmt') {
+    $_SESSION['password_change_from_mgmt'] = true;
+}
 requireLogin();
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -72,6 +79,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
         $stmt->execute([password_hash($new, PASSWORD_BCRYPT), $_SESSION['user_id']]);
         $_SESSION['must_change_password'] = false;
+
+        $backToMgmt = $forced && !empty($_SESSION['password_change_from_mgmt']);
+        unset($_SESSION['password_change_from_mgmt']);
+
+        if ($backToMgmt) {
+            // mgmt reads 'flash'. This also replaces its pending login greeting.
+            $_SESSION['flash'] = ['type' => 'success', 'message' => 'Passordet er endret.'];
+            header('Location: ' . mgmtUrl('index.php'));
+            exit;
+        }
 
         setFlash('success', 'Passordet er endret.');
         redirect('pages/dashboard.php');
