@@ -20,7 +20,7 @@ if (!defined('PAGE_TITLE')) {
 
 <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
     <div class="container">
-        <a class="navbar-brand" href="<?= baseUrl() ?>">
+        <a class="navbar-brand"<?php if (!mustChangePassword()): ?> href="<?= baseUrl() ?>"<?php endif; ?>>
             <img src="<?= assetUrl('images/logo-trans.png') ?>" alt="Skiforeningen Den Sterke Stav">
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
@@ -29,6 +29,12 @@ if (!defined('PAGE_TITLE')) {
 
         <div class="collapse navbar-collapse" id="mainNav">
             <ul class="navbar-nav ms-auto">
+                <?php if (mustChangePassword()): ?>
+                    <!-- Every other page redirects back until the password is changed -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?= baseUrl('logout.php') ?>">Logg ut</a>
+                    </li>
+                <?php else: ?>
                 <li class="nav-item">
                     <a class="nav-link <?= isActivePage('') || isActivePage('index.php') ? 'active' : '' ?>"
                        href="<?= baseUrl() ?>">Hjem</a>
@@ -94,6 +100,7 @@ if (!defined('PAGE_TITLE')) {
                     <li class="nav-item">
                         <a class="nav-link" href="<?= baseUrl() ?>#kontakt">Kontakt oss</a>
                     </li>
+                <?php endif; ?>
                 <?php endif; ?>
             </ul>
         </div>

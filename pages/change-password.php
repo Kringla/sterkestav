@@ -8,6 +8,37 @@ requireLogin();
 
 const MIN_PASSWORD_LENGTH = 8;
 
+/**
+ * First names and birth dates the new password must not contain.
+ * brukere has no key to personer, so the person is matched on e-mail or full name.
+ * A current password on the default form (first name + ddmmyyyy) gives both
+ * values also when there is no match.
+ *
+ * @return array{0: string[], 1: string[]} First names and birth dates (Y-m-d)
+ */
+function loadPersonalInfo(PDO $pdo, array $user, string $currentPassword): array {
+    $fullName   = trim((string) $user['brukernavn']);
+    $firstNames = [explode(' ', $fullName)[0]];
+    $birthDates = [];
+
+    $stmt = $pdo->prepare(
+        'SELECT Fnavn, Born FROM personer WHERE Email = ? OR CONCAT(Fnavn, \' \', Enavn) = ?'
+    );
+    $stmt->execute([$user['bruker'], $fullName]);
+    foreach ($stmt->fetchAll() as $person) {
+        $firstNames[] = (string) $person['Fnavn'];
+        $birthDates[] = (string) $person['Born'];
+    }
+
+    if (preg_match('/^(\p{L}+)(\d{2})(\d{2})(\d{4})$/u', $currentPassword, $m)
+        && checkdate((int) $m[3], (int) $m[2], (int) $m[4])) {
+        $firstNames[] = $m[1];
+        $birthDates[] = "$m[4]-$m[3]-$m[2]";
+    }
+
+    return [$firstNames, $birthDates];
+}
+
 $forced = mustChangePassword();
 $error  = null;
 
@@ -17,9 +48,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $confirm = $_POST['confirm_password'] ?? '';
 
     $pdo  = getDbConnection();
-    $stmt = $pdo->prepare('SELECT passord FROM brukere WHERE ID = ?');
+    $stmt = $pdo->prepare('SELECT bruker, brukernavn, passord FROM brukere WHERE ID = ?');
     $stmt->execute([$_SESSION['user_id']]);
-    $hash = (string) $stmt->fetchColumn();
+    $user = $stmt->fetch();
+    $hash = (string) ($user['passord'] ?? '');
 
     if (!verifyCsrf($_POST['csrf_token'] ?? '')) {
         $error = 'Ugyldig forespørsel. Vennligst prøv igjen.';
@@ -29,6 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Det nye passordet må ha minst ' . MIN_PASSWORD_LENGTH . ' tegn.';
     } elseif (mb_strtolower($new) === mb_strtolower($current)) {
         $error = 'Det nye passordet må være et annet enn det du har nå.';
+    } elseif (passwordHasPersonalInfo($new, ...loadPersonalInfo($pdo, $user, $current))) {
+        $error = 'Det nye passordet kan ikke inneholde fornavnet ditt eller fødselsdatoen din.';
     } elseif ($new !== $confirm) {
         $error = 'Passordene stemmer ikke overens.';
     } else {
@@ -85,7 +119,7 @@ require_once __DIR__ . '/../includes/header.php';
                                    name="new_password" autocomplete="new-password"
                                    minlength="<?= MIN_PASSWORD_LENGTH ?>" required>
                             <div class="form-text">
-                                Minst <?= MIN_PASSWORD_LENGTH ?> tegn. Ikke bruk navn eller fødselsdato.
+                                Minst <?= MIN_PASSWORD_LENGTH ?> tegn. Ikke bruk fornavnet ditt eller fødselsdatoen din.
                             </div>
                         </div>
 

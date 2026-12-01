@@ -16,7 +16,8 @@ if (!isLoggedIn() && $_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($username === '' || $password === '') {
         setFlash('error', 'Fyll inn både brukernavn og passord.');
     } elseif (login($username, $password, $remember)) {
-        setFlash('success', 'Velkommen tilbake!');
+        // "Tilbake" does not fit a first login, where the password must be changed
+        setFlash('success', mustChangePassword() ? 'Velkommen!' : 'Velkommen tilbake!');
         redirect('pages/dashboard.php');
     } else {
         setFlash('error', 'Ugyldig brukernavn eller passord.');
@@ -46,10 +47,9 @@ require_once __DIR__ . '/includes/header.php';
     <div class="container">
         <p class="login-hint">
             Har du ikke valgt eget passord, består passordet av fornavnet ditt (det første, og før ev.
-            bindestrek) med små bokstaver, direkte etterfulgt av fødselsdatoen din (i format ddmmyyyy).
-            Et eksempel på et gyldig passord er <span class="hint-example">elias23121967</span>.
-            Er kontoen din ny, må du velge ditt eget passord ved første innlogging.
-            Når innlogget kan du bytte passord under <strong>Bytt passord</strong> i menyen.
+            bindestrek) med små bokstaver, direkte etterfulgt av fødselsdatoen din (i format ddmmyyyy), f.eks. <span class="hint-example">elias23121967</span>.
+            Blir du bedt om det når du logger inn, må du velge ditt eget passord før du kan gå videre.
+            Når innlogget kan du når som helstbytte passord under <strong>Bytt passord</strong> i menyen.
             Har du glemt passordet ditt, kan du kontakte <a href="mailto:webmaster@sterkestav.no">webmaster@sterkestav.no</a>.
         </p>
     </div>

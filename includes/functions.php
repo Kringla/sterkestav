@@ -70,6 +70,35 @@ function e(string $value): string {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }
 
+// True when the password contains one of the first names or birth dates (Y-m-d).
+// Spaces and punctuation are ignored, so 23.12.1967 counts as 23121967.
+function passwordHasPersonalInfo(string $password, array $firstNames, array $birthDates): bool {
+    $plain = (string) preg_replace('/[^\p{L}\p{N}]+/u', '', mb_strtolower($password));
+
+    foreach ($firstNames as $names) {
+        foreach (preg_split('/[\s-]+/u', mb_strtolower((string) $names)) as $name) {
+            // Shorter names would match too many ordinary passwords
+            if (mb_strlen($name) >= 3 && str_contains($plain, $name)) {
+                return true;
+            }
+        }
+    }
+
+    foreach ($birthDates as $birthDate) {
+        $date = DateTime::createFromFormat('!Y-m-d', (string) $birthDate);
+        if (!$date || $date->format('Y') < 1) {
+            continue; // Missing or 0000-00-00
+        }
+        foreach (['dmY', 'dmy', 'Ymd'] as $format) {
+            if (str_contains($plain, $date->format($format))) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
 // Redirect helper
 function redirect(string $path): never {
     header('Location: ' . baseUrl($path));

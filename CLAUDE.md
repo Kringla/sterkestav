@@ -68,7 +68,7 @@ staven/
 - PHP sessions for tilstandshåndtering
 - "Husk meg"-funksjon via persistent session cookie
 - CSRF-beskyttelse på alle skjemaer
-- **Krav om passordbytte:** `brukere.bytt_passord = 1` settes når mgmt oppretter en konto (kolonnen kommer fra `mgmt/_dev/migrations/005_bytt_passord.sql`). Alle sider som laster `includes/auth.php`, sender da brukeren til `pages/change-password.php` (`enforcePasswordChange()`). Eneste unntak er den siden og `logout.php`. mgmt sender brukeren til samme side. Nytt passord må ha minst 8 tegn og være et annet enn det gamle
+- **Krav om passordbytte:** `brukere.bytt_passord = 1` settes når mgmt oppretter en konto (kolonnen kommer fra `mgmt/_dev/migrations/005_bytt_passord.sql`). Alle sider som laster `includes/auth.php`, sender da brukeren til `pages/change-password.php` (`enforcePasswordChange()`). Eneste unntak er den siden og `logout.php`. mgmt sender brukeren til samme side. Så lenge byttet er påkrevd, viser menyen bare «Logg ut». Nytt passord må ha minst 8 tegn, være et annet enn det gamle og kan ikke inneholde fornavnet eller fødselsdatoen (`passwordHasPersonalInfo()`)
 
 ## Nyhets-posting
 - Alle innloggede medlemmer kan **foreslå** poster (tittel + rik tekst + evt. bilde)

@@ -14,6 +14,7 @@
                     E-post: <a href="mailto:post@sterkestav.no">post@sterkestav.no</a>
                 </p>
             </div>
+            <?php if (!mustChangePassword()): ?>
             <div class="col-md-4 mb-3">
                 <h5>Lenker</h5>
                 <ul class="list-unstyled">
@@ -25,6 +26,7 @@
                     <?php endif; ?>
                 </ul>
             </div>
+            <?php endif; ?>
         </div>
         <div class="copyright">
             &copy; <?= date('Y') ?> Skiforeningen Den Sterke Stav. Alle rettigheter reservert.
